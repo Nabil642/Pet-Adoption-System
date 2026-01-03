@@ -1,0 +1,865 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{enumitem}
+\usepackage[myheadings]{fullpage}
+\DeclareUnicodeCharacter{0301}{\hspace{-1ex}\'{ }}
+% Package for headers 
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+% For figures and stuff
+\usepackage{graphicx, wrapfig, subcaption, setspace, booktabs}
+\usepackage[T1]{fontenc}
+
+% Change for different font sizes and families
+\usepackage[font=small, labelfont=bf]{caption}
+\usepackage{fourier}
+\usepackage[protrusion=true, expansion=true]{microtype}
+
+%longtable
+\usepackage{longtable}
+\usepackage{caption}
+\captionsetup[table]{skip=12pt}
+
+% Maths
+\usepackage{amsmath,amssymb}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{wrapfig}
+\usepackage[colorinlistoftodos]{todonotes}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+% Bibliography
+\usepackage{biblatex} 
+\addbibresource{references.bib}
+
+%% Language and font encodings
+\usepackage[english]{babel}
+\usepackage{csquotes}
+
+\usepackage{listings}
+\usepackage{color}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstset{frame=tb,
+  language=SQL, % Use SQL language instead of MySQL
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+
+\newcommand{\HRule}[1]{\rule{\linewidth}{#1}}
+\onehalfspacing
+\setcounter{tocdepth}{5}
+\setcounter{secnumdepth}{5}
+
+%% Sets page size and margins
+\usepackage[a4paper,top=2cm,bottom=1.5cm,left=2cm,right=2cm,marginparwidth=1.5cm]{geometry}
+
+\pagestyle{fancy}
+\fancyhf{}
+
+% Header and footer information
+\setlength\headheight{15pt}
+\fancyhead[L]{} 
+\fancyhead[R]{\textit{Report on Database Project}}
+\fancyfoot[R]{\thepage}
+ \setlength {\marginparwidth }{2cm}
+\begin{document}
+
+\date{}
+
+% Do not change anything here except in \LARGE \textbf{This is the title of the essay} 
+% /hline before and after the title makes those horoziontal lines appear, you can change the appearance by changing the 2pt to different sizees
+\title{ \normalsize 
+		\\ [1.0cm]
+		% Change to your faculty if needed
+		\includegraphics[width=45mm]{img/Logo-NSU.png}  \\[.5cm]
+		   \\[.5cm]
+		\normalsize  \\ [1.0cm]
+		Report on\\
+		\HRule{2pt} \\
+		\LARGE \textbf{Database for Redefining Accommodation Booking} %para que quede encerrado en las lineas
+		\HRule{2pt} \\ [0.5cm]
+		\normalsize \today \vspace*{5\baselineskip}}
+		
+\date{}
+
+\author{
+        Prepared By: \\[0.5cm]
+		Student ID, Name\\
+        Student ID, Name\\
+        Student ID, Name\\
+        Student ID, Name\\\\
+        Course Instructor:        \\[0.5cm]
+		Prof. Dr. Kamruddin Nur \\
+		%Professor, Dept. of Computer Science \\
+        \texttt{}
+		 }
+		 
+\maketitle
+
+\newpage
+
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+
+
+\clearpage
+\section*{Project Overview}
+% Add your own abstract here
+The Hostify project embodies a visionary initiative aimed at reshaping the landscape of accommodation booking platforms. With an emphasis on user-centric design and advanced technology integration, Hostify endeavors to streamline the process of connecting travelers with hosts while ensuring a seamless and gratifying experience for all stakeholders involved.At its essence, Hostify seeks to bridge the gap between travelers seeking accommodations and hosts offering their properties, fostering a harmonious ecosystem where convenience, reliability, and trust converge. By harnessing the power of digital innovation, Hostify aspires to transcend the limitations of traditional booking systems and establish itself as the epitome of efficiency and effectiveness in the industry.The project entails the development of a multifaceted platform comprising tailored portals for users, hosts, and administrators, each meticulously crafted to cater to their specific needs and objectives. Through the User Portal, travelers gain access to a diverse array of accommodation options, facilitated by intuitive browsing and booking functionalities. Meanwhile, hosts are empowered to showcase their properties and engage with potential guests through the Host Portal, leveraging comprehensive tools for listing management and communication.In parallel, the project places a strong emphasis on administrative oversight and governance, with the Admin Portal serving as the nerve center for monitoring and managing the entire Hostify ecosystem. Administrators are equipped with robust tools for user and host account management, transaction oversight, and content moderation, ensuring the integrity and security of the platform at all times.Crucially, Hostify is underpinned by a steadfast commitment to data privacy, security, and continuous improvement. Rigorous authentication mechanisms and encryption protocols safeguard sensitive user information, while ongoing iteration and refinement based on user feedback ensure that Hostify remains at the forefront of industry trends and user expectations.In essence, the Hostify project represents a paradigm shift in accommodation booking platforms, characterized by innovation, reliability, and unparalleled user experience. By delivering on its promise of convenience, transparency, and engagement, Hostify aspires to redefine the standards of excellence in the realm of travel and accommodation, ushering in a new era of seamless and unforgettable experiences for travelers and hosts alike.
+
+\newpage
+\section*{Contributions}
+\begin{center}
+\captionof{table}{Team Member's Contributions} 
+\vspace{10pt}
+\begin{tabular}{cccc}
+  \hline
+  ID & Name & Tasks & Contribution \\ \hline
+  Student ID & Name & \parbox{5cm}{\begin{itemize}
+      \item Project Overview
+      \item Project description
+      \item Project Objective
+      \item Conceptual and Physical Diagram
+      \item Table Creation
+      \item Query
+  \end{itemize}} & 30\% \\ \hline
+  Student ID & Name & \parbox{5cm}{\begin{itemize}
+      \item Scope Statement 
+      \item Project Deliverable
+      \item Logical Diagram
+      \item Key Milestone
+      \item Query
+  \end{itemize}} & 30\% \\ \hline
+  Student ID & Name & & 20\% \\ \hline
+  Student ID & Name & & 20\% \\ \hline
+\end{tabular}
+\label{fig:figure2}
+\end{center}
+
+
+\clearpage
+
+\section{Project Title}
+Database for Redefining Accommodation Booking 
+\section{Project Description}
+Our database system represents a comprehensive solution for accommodation booking, designed to seamlessly connect users with hosts, ensuring a hassle-free experience for both parties. We named the system as \textbf{Hostify}. With a robust architecture comprising distinct portals for users, hosts, and administrators, Hostify sets a new standard in accommodation booking platforms. The Admin Portal serves as the nerve center of Hostify, offering powerful tools for overseeing and managing the entire ecosystem.
+\textbf{Administrators} wield the authority to \textbf{manage users and hosts accounts}, vet and \textbf{approve host requests}, and maintain a watchful eye over \textbf{booking activities}, they can monitor all the \textbf{host advertisements and transaction history of payments}. With a secure authentication (sign in and sign up) system in place, data privacy and security remain paramount, ensuring that access is controlled and protected at all times.
+For \textbf{users} seeking accommodations, the User Portal serves as a gateway to a world of possibilities. Here, they can effortlessly browse through a diverse array of rent posts, meticulously created by hosts. The booking process is streamlined and intuitive, allowing users to \textbf{reserve} their preferred accommodations with ease. Through a dynamic dashboard, users can manage their \textbf{bookings}, track \textbf{reservations}, and navigate their accommodation journey seamlessly. 
+\textbf{Hosts} play a pivotal role in the Hostify ecosystem, and the Hosts portal caters to their unique needs and aspirations. If a user wants to be a host, then he has to \textbf{submit requests} for approval, enabling them to unlock the full potential of their properties. With the ability to \textbf{create and manage rent posts}, hosts exercise full control over their \textbf{offerings}, optimizing availability and engaging with potential guests. The dashboard provides invaluable insights, allowing hosts to \textbf{monitor their listings},\textbf{ manage availability}, and stay informed about \textbf{bookings}, and their\textbf{ account status}.
+ Hostify goes beyond conventional booking platforms, integrating advanced features to elevate the user experience. Seamless \textbf{payment} integration ensures secure transactions, while a robust communication system facilitates real-time interaction between users, hosts, and administrators. The \textbf{search and filter} functionality empowers users to find accommodations tailored to their preferences, while \textbf{reviews} and \textbf{ratings} provide valuable insights for informed decision-making. \textbf{Discounts and promotions} incentivize bookings, fostering a vibrant community of users and hosts alike. Hostify leverages cutting-edge technology to deliver optimal performance and scalability. Calendar integration enables hosts to manage availability effortlessly, while synchronization with external platforms minimizes the risk of double bookings. The \textbf{wishlist} feature empowers users to curate their ideal accommodations, ensuring that their booking experience is personalized and intuitive. Through rigorous testing and iterative development, Hostify prioritizes user \textbf{feedback}, continually refining its features and functionality to meet the evolving needs of its community. In essence, Hostify represents more than just a booking platform—it is a transformative force in the realm of accommodation booking, redefining convenience, security, and engagement for users and hosts alike. With its innovative approach and unwavering commitment to excellence, Hostify paves the way for a new era of seamless accommodation experiences.
+
+\newpage
+\section{Project Objective}
+The objectives of this projects are:
+\begin{itemize}
+    \item \textbf{Develop a Comprehensive Accommodation Booking Platform:} The primary objective is to create a robust and comprehensive accommodation booking platform that seamlessly connects users with hosts. This platform should provide a hassle-free experience for both parties involved.
+    \item \textbf{Create Distinct Portals for Users, Hosts, and Administrators:} The project aims to design and implement separate portals for users, hosts, and administrators, each tailored to their specific needs and responsibilities within the ecosystem.
+    \item \textbf{Empower Administrators with Powerful Management Tools:}The Admin Portal serves as the nerve center of Hostify, equipping administrators with powerful tools to oversee and manage the entire ecosystem. This includes managing user and host accounts, vetting and approving host requests, and monitoring booking activities.
+    \item \textbf{Ensure Data Privacy and Security:} With a secure authentication system in place, the project prioritizes data privacy and security, ensuring that access to the platform is controlled and protected at all times.
+    \item \textbf{Streamline Booking Process for Users:} The User Portal aims to provide users with a seamless and intuitive booking experience. Users should be able to browse through a diverse array of rental listings, reserve accommodations effortlessly, and manage their bookings through a dynamic dashboard.
+    \item \textbf{Empower Hosts to Optimize Property Offerings:} The Host Portal caters to the unique needs and aspirations of hosts, enabling them to create and manage rental listings, optimize availability, and engage with potential guests. Hosts should have access to invaluable insights through a dashboard to monitor their listings, availability, bookings, and account status.
+    \item \textbf{Integrate Advanced Features to Enhance User Experience:} Hostify integrates advanced features such as seamless payment integration, robust communication systems, search and filter functionality, reviews and ratings, discounts and promotions, calendar integration, synchronization with external platforms, and wish-list feature to elevate the user experience.
+    \item \textbf{Prioritize Continuous Improvement Based on User Feedback:} The project prioritizes user feedback and employs iterative development processes to continually refine features and functionality, ensuring that Hostify meets the evolving needs of its community.
+    \item \textbf{Redefine Convenience, Security, and Engagement:} Hostify aims to redefine convenience, security, and engagement in the realm of accommodation booking, paving the way for a new era of seamless accommodation experiences.
+    \\\\Overall, the objective of the Hostify database project is to create a transformative force in accommodation booking, delivering optimal performance, scalability, convenience, security, and engagement for users and hosts alike.
+\end{itemize}
+\newpage
+\section{Project Scope} 
+    \subsection{Scope Statement:} The project will focus on developing an implementing the Hostify platform, comprising user, host,and admin portals. It will include features such as user authentication, accommodation browsing, 
+    booking management, host approval system, payment integration, communication tools, search and filter functionality, review and rating system, discounts and promotions, calendar integration, wishlist feature. The Admin Portal serves as the central hub for managing the ecosystem, including user and host accounts, host requests, booking activities, advertisements, and transaction history. The User Portal enables users to browse and book accommodations effortlessly, with streamlined booking processes and a dynamic dashboard for managing reservations. Hosts access a dedicated portal to create and manage rent posts, optimize availability, and monitor listings and bookings through an insightful dashboard. Advanced features such as secure payment integration, robust communication systems, search and filter functionality, reviews and ratings, discounts, promotions, calendar integration, and wishlist capabilities enhance the user experience. With the goal of redefining ease, security, and engagement in the travel booking space, Hostify continuously improves its features and functionality via the use of cutting-edge technology, rigorous testing, and iterative development.
+    \subsection{Key Milestones:}
+        \begin{itemize}
+            \item Development of user, host, and admin portals.
+            \item Implementation of authentication and payment systems.
+	      \item Integration of communication tools and search functionalities.
+	      \item Deployment of review and rating system and calendar integration.
+	      \item Launch of discounts and promotions feature and wishlist functionality.
+        \end{itemize}
+
+    \subsection{Roles and Responsibilities:}
+	Development team: Responsible for designing, developing, and testing the Hostify platform.
+	Project manager: project execution, resource allocation, and timeline management.
+	Stakeholders (users, hosts, administrators): Provide feedback, testing, and support throughout the project lifecycle.
+\newpage
+
+\section{Deliverable }
+    \begin{itemize}
+        \item \textbf{User Portal:}This component will provide users with a user-friendly interface to browse through various accommodation options and book their preferred choices.
+        \item \textbf{Hosts Portal:} Hosts will have access to a dedicated portal where they can create, manage, and update their accommodation listings. This portal will include features for posting detailed property descriptions, setting availability calendars, managing bookings, and interacting with potential guests
+        \item \textbf{Admin Portal:}The Admin Portal will serve as the nerve center of the Hostify system. Such as offering administrators powerful tools to manage the entire ecosystem. This includes user and host account management, approval of host requests, oversight of booking activities and tracking transaction history
+        \item \textbf{Seamless Payment Integration:}  Hostify will integrate secure payment processing capabilities to facilitate seamless transactions between users and hosts. This will involve the integration of popular payment gateways to ensure the security of financial transactions.
+        \item \textbf{Search and Filter Functionality:}Users will be able to personalize their accommodation searches using advanced search and filter options.
+        \item \textbf{Review and Rating System:} Review and rating system to enable users to make informed decisions based on the experiences of previous guests. This feature will allow users to leave feedback and ratings.
+        \item \textbf{Wishlist Feature:} Hostify will include a wishlist feature that allows users to save and curate their ideal accommodations for future reference. This feature will enhance the personalization of the booking experience..
+    \end{itemize}
+\newpage
+\section{Diagrams}
+\subsection{Conceptual Design Diagram}
+Insert design diagram in this section. Sample image insertion shown in Figure \ref{fig:1}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{img/diagram.png}
+    \caption{Conceptual design of the database}
+    \label{fig:1}
+\end{figure}
+\newpage
+\subsection{Logical Design Diagram}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{img/logical_diagram.jpg}
+    \caption{Logical design of the database}
+    \label{fig:1}
+\end{figure}
+
+\subsection{Physical Design Diagram}
+Insert design diagram in this section. Sample image insertion shown in Figure \ref{fig:2}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{img/main_erd.png}
+    \caption{Physical design of the database}
+    \label{fig:2}
+\end{figure}
+
+\newpage
+
+\section{Table Creation}
+\begin{itemize}
+    \item \textbf{Persons:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1.1\textwidth]{img/person-table.png}
+        \caption{Person Table}
+        \label{fig:1}
+    \end{figure}
+    \begin{lstlisting}
+    CREATE TABLE Persons (
+        PersonID INT AUTO_INCREMENT PRIMARY KEY,
+        Role ENUM('User', 'Host', 'Admin') NOT NULL
+    );
+    \end{lstlisting}
+    
+    \item \textbf{ Users:}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1.1\textwidth]{img/users-table.png}
+        \caption{Users Table}
+        \label{fig:1}
+    \end{figure}
+    \begin{lstlisting}
+   CREATE TABLE Users (
+        UserID INT PRIMARY KEY AUTO_INCREMENT,
+        PersonID INT,
+        Username VARCHAR(255) NOT NULL,
+        Password VARCHAR(255) NOT NULL,
+        Email VARCHAR(255) NOT NULL,
+        FirstName VARCHAR(255),
+        LastName VARCHAR(255),
+        ProfilePicture VARCHAR(255),
+        RegistrationDate DATETIME DEFAULT CURRENT_TIMESTAMP,
+        LastLoginDate DATETIME DEFAULT NULL,
+        FOREIGN KEY (PersonID) REFERENCES Persons(PersonID)
+    );
+    \end{lstlisting}
+    
+    \item \textbf{ Hosts:} 
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1.1\textwidth]{img/host-table.png}
+            \caption{Host Table}
+            \label{fig:1}
+        \end{figure}
+    \begin{lstlisting}
+   CREATE TABLE Hosts (
+        HostID INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+        PersonID INT,
+        Email VARCHAR(255) NOT NULL,
+        Password VARCHAR(255) NOT NULL,
+        HostApprovalStatus VARCHAR(50),
+        PropertyAddress VARCHAR(255),
+        PropertyType VARCHAR(100),
+        Description TEXT,
+        Amenities TEXT,
+        PropertyName VARCHAR(255),
+        FOREIGN KEY (PersonID) REFERENCES Persons(PersonID)
+    );
+    \end{lstlisting}  
+
+\newpage
+
+    \item \textbf{ Admin:} 
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1.1\textwidth]{img/admins-table.png}
+            \caption{Admins Table}
+            \label{fig:1}
+        \end{figure}
+        \begin{lstlisting}
+    CREATE TABLE Admins (
+            AdminID INT PRIMARY KEY,
+            PersonID INT,
+            Username VARCHAR(255) NOT NULL,
+            Password VARCHAR(255) NOT NULL,
+            Email VARCHAR(255) NOT NULL,
+            FirstName VARCHAR(255),
+            LastName VARCHAR(255),
+            FOREIGN KEY (PersonID) REFERENCES Persons(PersonID)
+    );
+        \end{lstlisting}
+        
+    \item \textbf{ HostRequests:} 
+     \begin{figure}[H]
+            \centering
+            \includegraphics[width=1.1\textwidth]{img/host_request.png}
+            \caption{Host Request Table}
+            \label{fig:1}
+    \end{figure}
+        \begin{lstlisting}
+        CREATE TABLE HostRequests (
+            RequestID INT AUTO_INCREMENT PRIMARY KEY,
+            UserID INT,
+            RequestStatus ENUM('Pending', 'Approved', 'Rejected') DEFAULT 'Pending',
+            RequestDate DATETIME DEFAULT CURRENT_TIMESTAMP,
+            AdminID INT,
+            ResponseDate DATETIME,
+            FOREIGN KEY (UserID) REFERENCES Users(UserID),
+            FOREIGN KEY (AdminID) REFERENCES Admins(AdminID)
+        );
+        \end{lstlisting}
+
+    \item \textbf{ Bookings:} 
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1.1\textwidth]{img/bookings.png}
+            \caption{Bookings Table}
+            \label{fig:1}
+        \end{figure}
+        \begin{lstlisting}
+        CREATE TABLE Bookings (
+            BookingID INT AUTO_INCREMENT PRIMARY KEY,
+            UserID INT,
+            HostID INT,
+            BookingDate DATETIME DEFAULT CURRENT_TIMESTAMP,
+            CheckInDate DATETIME,
+            CheckOutDate DATETIME,
+            TotalPrice DECIMAL(10,2),
+            BookingStatus VARCHAR(50),
+            DiscountPercentage DECIMAL(5, 2) CHECK (DiscountPercentage >= 0 AND DiscountPercentage <= 100) DEFAULT 0,
+			DiscountActive BOOLEAN DEFAULT FALSE,
+            FOREIGN KEY (UserID) REFERENCES Users(UserID),
+            FOREIGN KEY (HostID) REFERENCES Hosts(HostID)
+    );
+        \end{lstlisting}
+
+    \item \textbf{ Transactions:} 
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1.1\textwidth]{img/transaction.png}
+            \caption{Transaction Table}
+            \label{fig:1}
+        \end{figure}
+        \begin{lstlisting}
+        CREATE TABLE Transactions (
+            TransactionID INT AUTO_INCREMENT PRIMARY KEY,
+            BookingID INT,
+            PaymentAmount DECIMAL(10,2),
+            PaymentDate DATETIME DEFAULT CURRENT_TIMESTAMP,
+            PaymentStatus VARCHAR(50),
+            DiscountPercentage DECIMAL(5, 2) DEFAULT 0,
+			DiscountAmount DECIMAL(10, 2) DEFAULT 0,
+            FOREIGN KEY (BookingID) REFERENCES Bookings(BookingID)
+    );
+        \end{lstlisting}
+
+    \item \textbf{ Reviews:} 
+            \begin{figure}[H]
+            \centering
+            \includegraphics[width=1.1\textwidth]{img/reviews_table.png}
+            \caption{Reviews Table}
+            \label{fig:1}
+        \end{figure}
+        \begin{lstlisting}
+        CREATE TABLE Reviews (
+            ReviewID INT AUTO_INCREMENT PRIMARY KEY,
+            BookingID INT,
+            Rating INT,
+            Comment TEXT,
+            ReviewDate DATETIME DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (BookingID) REFERENCES Bookings(BookingID)
+    );
+    \end{lstlisting}
+
+    \item \textbf{ Wishlist:} 
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1.1\textwidth]{img/wishlist.png}
+            \caption{Wishlist Table}
+            \label{fig:1}
+        \end{figure}
+        \begin{lstlisting}
+        CREATE TABLE Wishlist (
+            WishlistID INT AUTO_INCREMENT PRIMARY KEY,
+            UserID INT,
+            HostID INT,
+            WishlistDate DATETIME DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (UserID) REFERENCES Users(UserID),
+            FOREIGN KEY (HostID) REFERENCES Hosts(HostID)
+    );
+    \end{lstlisting}
+
+    \item \textbf{ HostAdvertisements:} 
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1.5\textwidth]{img/all_advertisements.png}
+            \caption{Advertisements Table}
+            \label{fig:1}
+        \end{figure}
+        \begin{lstlisting}
+        CREATE TABLE HostAdvertisements (
+            AdvertID INT AUTO_INCREMENT PRIMARY KEY,
+            HostID INT,
+            AdvertisementContent TEXT,
+            AdvertisementDate DATETIME DEFAULT CURRENT_TIMESTAMP,
+            Title VARCHAR(255),
+            Price INT,
+            Place VARCHAR(255),
+            Availability VARCHAR(250),
+            FOREIGN KEY (HostID) REFERENCES Hosts(HostID)
+    );
+    \end{lstlisting}
+    
+\end{itemize}
+
+\newpage
+
+\section{Queries}
+\subsection{Registration}
+    \begin{lstlisting}
+    INSERT INTO Persons (Role) VALUES ('User');
+
+    -- Get the PersonID of the newly inserted user
+    
+    SET @personID = LAST_INSERT_ID();
+    SET @userID = LAST_INSERT_ID();
+    INSERT INTO Users (userID, PersonID, Username, Password, Email, FirstName, LastName) 
+    VALUES (@userID,@personID, 'Mahbub', '123', 'mahbub@gmail.com', 'mahbub', 'ahmed');
+
+    \end{lstlisting}
+\subsection{Login}
+    \begin{lstlisting}
+    SELECT 
+    CASE
+        WHEN Users.PersonID IS NULL AND Hosts.PersonID IS NULL AND Admins.PersonID IS NULL THEN 'Incorrect credentials'
+        ELSE Persons.PersonID
+    END AS PersonID,
+    CASE
+        WHEN Users.PersonID IS NULL AND Hosts.PersonID IS NULL AND Admins.PersonID IS NULL THEN NULL
+        ELSE Persons.Role
+    END AS Role,
+    CASE
+        WHEN Users.PersonID IS NULL AND Hosts.PersonID IS NULL AND Admins.PersonID IS NULL THEN NULL
+        ELSE users.FirstName
+    END AS FirstName,
+    CASE
+        WHEN Persons.Role = 'User' THEN Users.UserID
+        WHEN Persons.Role = 'Host' THEN Hosts.HostID
+        WHEN Persons.Role = 'Admin' THEN Admins.AdminsID
+        ELSE NULL
+    END AS IdentityID
+    FROM Persons
+    LEFT JOIN Users ON Persons.PersonID = Users.PersonID
+    LEFT JOIN Hosts ON Persons.PersonID = Hosts.PersonID
+    LEFT JOIN Admins ON Persons.PersonID = Admins.PersonID
+    WHERE
+    (Users.Email = 'ahmed@example.com' OR Hosts.Email = 'ahmed@example.com' OR Admins.Email = 'ahmed@example.com') AND
+    (Users.Password = '123' OR Hosts.Password = '123' OR Admins.Password = '123');
+    \end{lstlisting}
+\subsection{User Queries}
+    \subsubsection{Search Post(filter)}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{img/search_q.png}
+    \caption{Search Post}
+    \label{fig:1}
+    \end{figure}
+    \begin{lstlisting}
+    SELECT * 
+    FROM HostAdvertisements 
+    WHERE Place LIKE '%beachfront%' 
+    AND Availability = 'Yes' 
+    AND DATE(AdvertisementDate) <= '2024-05-02';
+    \end{lstlisting}
+    
+    \subsubsection{Add to wishlist}
+    \begin{verbatim}
+    INSERT INTO Wishlist (UserID, HostID,AdvertisementID) 
+    VALUES (21, 7,80);
+    \end{verbatim}
+    
+    \subsubsection{View wishlist}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{img/user_wish.png}
+    \caption{User wishlist Table}
+    \label{fig:1}
+    \end{figure}
+    \begin{lstlisting}
+    SELECT * 
+    FROM Wishlist 
+    WHERE UserID = 'user_id';
+    \end{lstlisting}
+
+    \subsubsection{Add to bookings}
+    \begin{lstlisting}
+   INSERT INTO Bookings (UserID, HostID, CheckInDate, CheckOutDate, TotalPrice, BookingStatus,AdvertID)
+    SELECT 
+        16, -- UserID of the user making the booking
+        HA.hostID, -- HostID of the host whose accommodation is being booked
+        '2024-05-01', -- Check-in date
+        '2024-05-05', -- Check-out date
+        HA.Price, -- Total price retrieved from the HostAdvertisements table
+        'Not Yet Confirmed', -- Booking status
+        HA.AdvertID
+    FROM 
+        HostAdvertisements HA
+    WHERE 
+        HA.AdvertID = 65; -- ID of the advertisement whose accommodation is being booked
+    \end{lstlisting}
+
+    \subsubsection{View my bookings}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{img/bookings_user.png}
+    \caption{User View user bookings Table}
+    \label{fig:1}
+    \end{figure}
+    \begin{lstlisting}
+    SELECT * 
+    FROM Bookings 
+    WHERE UserID = 9;
+    -- WHERE UserID = 'user_id';
+    \end{lstlisting}
+    
+    \subsubsection{getting booking details}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{img/booking_details.png}
+    \caption{getting booking details}
+    \label{fig:1}
+    \end{figure}
+    \begin{lstlisting}
+    SELECT * 
+    FROM Bookings 
+    WHERE BookingID = booking_id;
+    \end{lstlisting}
+
+    \subsubsection{Confim bookings with payment}
+    \begin{lstlisting}
+    SET @bookingID = 12;  -- id of BookingID
+    
+    -- Retrieve booking and advertisement details including discount
+    SELECT 
+        b.TotalPrice, 
+        ha.DiscountPercentage, 
+        ha.DiscountActive,
+        CASE 
+            WHEN ha.DiscountActive = 1 THEN b.TotalPrice * ha.DiscountPercentage / 100
+            ELSE 0
+        END AS DiscountAmount,
+        CASE 
+            WHEN ha.DiscountActive = 1 THEN b.TotalPrice - (b.TotalPrice * ha.DiscountPercentage / 100)
+            ELSE b.TotalPrice
+        END AS PaymentAmount
+    INTO 
+        @totalPrice, 
+        @discountPercentage, 
+        @discountActive,
+        @discountAmount,
+        @paymentAmount
+    FROM 
+        Bookings b
+    JOIN 
+        HostAdvertisements ha ON b.AdvertID = ha.AdvertID
+    WHERE 
+        b.BookingID = @bookingID;
+    
+    -- Update the booking status to confirmed
+    UPDATE Bookings 
+    SET BookingStatus = 'Confirmed'
+    WHERE BookingID = @bookingID;
+    
+    -- Insert the transaction with the discount details
+    INSERT INTO Transactions (BookingID, PaymentAmount, PaymentStatus, DiscountPercentage, DiscountAmount)
+    VALUES (@bookingID, @paymentAmount, 'Confirmed', @discountPercentage, @discountAmount);
+    
+    -- Update advertisement availability to 'No'
+    UPDATE HostAdvertisements ha
+    JOIN Bookings b ON ha.AdvertID = b.AdvertID
+    SET ha.Availability = 'No'
+    WHERE b.BookingID = @bookingID;
+    \end{lstlisting}
+    
+    \subsubsection{Leave a review}
+    \begin{lstlisting}
+     INSERT INTO Reviews (BookingID, Rating, Comment) 
+    VALUES ('booking_id', 'rating_value', 'comment_text');
+    \end{lstlisting}
+    
+    \subsubsection{Add request to become a host}
+    \begin{lstlisting}
+    INSERT INTO HostRequests (UserID, RequestStatus) 
+    VALUES (6, 'Pending');
+    \end{lstlisting}
+
+\subsection{Host Queries}
+    \subsubsection{Insert a advertisement}
+    \begin{lstlisting}
+   INSERT INTO HostAdvertisements (HostID, AdvertisementContent, Title, Price, Place, Availability) 
+    VALUES ('host_id','advertisement_content','title','Price','Place','Yes/No');
+    \end{lstlisting}
+    
+    \subsubsection{Edit a advertisement}
+    \begin{lstlisting}
+    UPDATE HostAdvertisements 
+    SET AdvertisementContent = 'new_content' 
+    WHERE AdvertID = 'advert_id';
+    \end{lstlisting}
+
+    \subsubsection{View all post of a host}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{img/vew_all_post_host.png}
+    \caption{View all post of a host}
+    \label{fig:1}
+    \end{figure}
+    \begin{lstlisting}
+    SELECT *
+    FROM HostAdvertisements
+    WHERE HostAdvertisements.HOSTID = 1;
+    \end{lstlisting}
+    
+    \subsubsection{Manage Avaiability}
+    \begin{lstlisting}
+    UPDATE Hosts SET AvailabilityStatus = 'Available' 
+    WHERE HostID = 'host_id';
+    -- and
+    UPDATE Hosts SET AvailabilityStatus = 'Unavailable' 
+    WHERE HostID = 'host_id';
+    \end{lstlisting}
+
+    \subsubsection{View host product review}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{img/host_get_review.png}
+    \caption{View host product review}
+    \label{fig:1}
+    \end{figure}
+    \begin{lstlisting}
+    SELECT * 
+    FROM Reviews INNER JOIN Bookings ON Reviews.BookingID = Bookings.BookingID 
+    WHERE Bookings.HostID = 9;
+    \end{lstlisting}
+    
+    \subsubsection{View host total earning}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{img/host_earning.png}
+    \caption{View host total earning}
+    \label{fig:1}
+    \end{figure}
+    \begin{lstlisting}
+    SELECT SUM(PaymentAmount) AS TotalEarnings 
+    FROM Transactions INNER JOIN Bookings ON Transactions.BookingID = Bookings.BookingID 
+    WHERE Bookings.HostID = 9;
+    \end{lstlisting}
+    
+    \subsubsection{Add discount}
+    \begin{lstlisting}
+    UPDATE HostAdvertisements
+    SET DiscountPercentage = 20.00, -- Example discount percentage
+        DiscountActive = TRUE
+    WHERE AdvertID = 91; -- ID of the advertisement to update
+    \end{lstlisting}
+    
+    \subsubsection{Remove discount}
+    \begin{lstlisting}
+    UPDATE HostAdvertisements
+    SET DiscountActive = FALSE,
+        DiscountPercentage = 0
+    WHERE AdvertID = 91; -- ID of the advertisement to update
+    \end{lstlisting}
+
+\subsection{Admin Queries}
+    \subsubsection{View host request}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{img/admin_view_host_req.png}
+    \caption{View host request}
+    \label{fig:1}
+    \end{figure}
+    \begin{lstlisting}
+    SELECT * 
+    FROM HostRequests 
+    WHERE RequestStatus = 'Pending';
+    \end{lstlisting}
+    
+    \subsubsection{Approve host request}
+    \begin{lstlisting}
+    -- Get the UserID associated with the user from the HostRequests table
+    SET @UserID = (
+    	SELECT UserID 
+    	FROM HostRequests 
+    	WHERE RequestID = 12)
+    ;
+    -- Update the Persons table to change the role from User to Host
+    UPDATE Persons 
+    SET Role = 'Host'
+    WHERE PersonID = @UserID;
+    
+    INSERT INTO Hosts (HostID, PersonID, Email, Password, HostApprovalStatus, PropertyAddress, PropertyType, Description, Amenities, PropertyName)
+    SELECT 
+        NULL, 
+        PersonID,
+        Email,
+        Password,
+        'Approved', 
+        '1314 Cedar Lane', 
+        'Cottage',
+        'Quaint cottage near the lake',
+        'Lake access, Kayaks, BBQ Grill', 
+        'Lakeside Haven'
+    FROM Users u
+    JOIN HostRequests hr ON u.PersonID = hr.UserID 
+    WHERE hr.RequestID = 12;
+    \end{lstlisting}
+    
+    \subsubsection{Reject host request}
+    \begin{lstlisting}
+    UPDATE HostRequests 
+    SET RequestStatus = 'Rejected', AdminID = 'admin_id', ResponseDate = CURRENT_TIMESTAMP 
+    WHERE RequestID = 'request_id';
+    \end{lstlisting}
+    
+    \subsubsection{View Host}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{img/all_host.png}
+    \caption{View host}
+    \label{fig:1}
+    \end{figure}
+    \begin{lstlisting}
+    SELECT * 
+    FROM Hosts;
+    \end{lstlisting}
+    
+    \subsubsection{View all advertisements}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{img/all_advertisements.png}
+    \caption{View all advertisements}
+    \label{fig:1}
+    \end{figure}
+    \begin{lstlisting}
+    SELECT * 
+    FROM HostAdvertisements;
+    \end{lstlisting}
+    
+    \subsubsection{View a particular user bookings}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{img/perticular_booking.png}
+    \caption{View a particular user bookings}
+    \label{fig:1}
+    \end{figure}
+    \begin{lstlisting}
+    SELECT * 
+    FROM Bookings 
+    WHERE UserID = 'user_id';
+    \end{lstlisting}
+    
+    \subsubsection{View Reviews}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{img/view_review_all.png}
+    \caption{View bookings of a specific user}
+    \label{fig:1}
+    \end{figure}
+    \begin{lstlisting}
+    SELECT * 
+    FROM Reviews;   
+    \end{lstlisting}
+
+
+    \subsubsection{View Reviews}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{img/view_review_all.png}
+    \caption{View reviews}
+    \label{fig:1}
+    \end{figure}
+    \begin{lstlisting}
+    SELECT * 
+    FROM Reviews;   
+    \end{lstlisting}
+    
+    \subsubsection{Delete Review}
+    \begin{lstlisting}
+    DELETE FROM Reviews 
+    WHERE ReviewID = 'review_id';  
+    \end{lstlisting}
+
+    \subsubsection{View Transactions}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{img/transaction.png}
+    \caption{View Transactions}
+    \label{fig:1}
+    \end{figure}
+    \begin{lstlisting}
+    SELECT * 
+    FROM Transactions;
+    \end{lstlisting}
+    
+    \subsubsection{Delete Transactions}
+    \begin{lstlisting}
+    DELETE FROM Transactions 
+    WHERE TransactionID = 'transaction_id';
+    \end{lstlisting}
+
+
+\section{Conclusions}
+The conclusion of this project highlights the successful development of a comprehensive accommodation booking platform, Hostify, which caters to the diverse needs of users, hosts, and administrators. \textbf{Hostify} offers a user-friendly interface with user and host account management, accommodation listings, booking management, and transaction tracking. Through seamless payment integration and advanced search functionalities, users can personalize their booking experiences while hosts can efficiently manage their properties and interact with potential guests. Including a review and rating system enhances transparency and trust among users, facilitating informed decision-making. Overall, Hostify represents a robust solution that streamlines the booking process, fosters positive user experiences, and establishes a thriving ecosystem for accommodation rentals.
+
+\section{Acknowledgements}
+We extend our sincere gratitude to our faculty,\textbf{ Prof. Dr. Kamruddin Nur}, for providing us with the opportunity to work on this project utilizing MySQL. Their guidance and support have been invaluable throughout development, enabling us to deepen our understanding of database management systems.
+I would also like to thank my project partner, Tonmay Biswas, for his collaborative efforts and dedication to this project. Together, we navigated through various challenges and milestones, leveraging our combined skills and knowledge to create a robust and functional database system.
+
+\newpage
+\printbibliography
+\end{document}
